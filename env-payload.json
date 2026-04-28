@@ -1,0 +1,7 @@
+{
+  "key": "DATABASE_URL",
+  "value": "postgresql://neondb_owner:npg_pDaYQs0n8Tot@ep-holy-cell-a4lg9de5-pooler.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+  "type": "encrypted",
+  "target": ["production", "preview", "development"]
+}
+

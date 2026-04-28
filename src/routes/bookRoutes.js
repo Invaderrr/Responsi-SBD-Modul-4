@@ -1,20 +1,9 @@
-import { CategoryModel } from '../models/categoryModel.js';
+import express from 'express';
+import { BookController } from '../controllers/bookController.js';
 
-export const CategoryController = {
-  async getCategories(req, res) {
-    try {
-      const categories = await CategoryModel.getAll();
-      res.json(categories);
-    } catch (err) {
-      res.status(500).json({ error: err.message });
-    }
-  },
-  async addCategory(req, res) {
-    try {
-      const category = await CategoryModel.create(req.body.name);
-      res.status(201).json(category);
-    } catch (err) {
-      res.status(400).json({ error: err.message });
-    }
-  }
-};
+const router = express.Router();
+
+router.get('/', BookController.getAllBooks);
+router.post('/', BookController.createBook);
+
+export default router;
